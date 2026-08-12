@@ -1,0 +1,550 @@
+/* ============================================================
+   Salv Design System — Colors & Typography
+   Source of truth: ui-components/design-tokens/tokens.json
+   + src/SalvTokens/tokens/generated.css
+   ============================================================ */
+
+:root {
+  /* ---------- BRAND ---------- */
+  --salv-snow: #ffffff;
+  --salv-slate: #37384c; /* sidebar + primary brand surface — rgb(55,56,76) per Core primitives */
+  --salv-slate-hover: #464861; /* raised / active nav-item — rgb(70,72,97) */
+  --salv-slate-active: #4c4c5b;
+  --salv-slate-alt: #2a2b3b; /* slightly darker than base */
+  --salv-slate-subtle: #585b7e; /* separator + chevron — rgb(88,91,126) */
+  --salv-slate-secondary: #464861;
+  --salv-slate-secondary-hover: #595b71;
+  --salv-slate-secondary-active: #48495b;
+
+  /* ---------- PRIMARY (blue) ---------- */
+  --primary-default: #2c7be5;
+  --primary-hover: #3069ca;
+  --primary-active: #235dc0;
+  --primary-disabled: #78abee;
+  --primary-light: #eef4fd;
+
+  /* ---------- SECONDARY (muted blue-grey) ---------- */
+  --secondary-default: #6e84a3;
+  --secondary-hover: #5f718d;
+  --secondary-active: #536581;
+  --secondary-disabled: #b3c3da;
+  --secondary-light: #d2ddec;
+
+  /* ---------- STATUS ---------- */
+  --success-default: #00d97e;
+  --success-hover: #00c271;
+  --success-active: #00b669;
+  --success-light: #ebfcf5;
+
+  --warning-default: #edc45b;
+  --warning-hover: #e1b648;
+  --warning-active: #d9ae40;
+  --warning-light: #fcf6e5;
+
+  --danger-default: #e63757;
+  --danger-hover: #ca3444;
+  --danger-active: #bc2938;
+  --danger-disabled: #ef7f94;
+  --danger-light: #fdeff2;
+
+  /* ---------- SURFACES / MAIN ---------- */
+  --main-default: #ffffff; /* card, input bg */
+  --main-default-alt: #f9fbfd; /* page bg / zebra stripe */
+  --main-hover: #edf2f9;
+  --main-active: #e3ebf6;
+  --main-disabled: #edf2f9;
+  --main-border: #d2ddec;
+  --main-border-hover: #b3c3da;
+
+  /* ---------- TEXT / FOREGROUND ---------- */
+  --text-default: #12263f; /* fg1 */
+  --text-medium: #6e84a3; /* fg2 / secondary */
+  --text-soft: #95aac9; /* fg3 / tertiary */
+  --text-muted: #d2ddec; /* placeholder */
+  --text-white: #ffffff;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-sm: 0 1px 2px rgba(18, 38, 63, 0.06);
+  --shadow-md: 0 4px 11px rgba(0, 0, 0, 0.1); /* modal, dropdown menu */
+  --shadow-lg: 0 8px 24px rgba(18, 38, 63, 0.16);
+
+  /* ---------- RADII (token scale: 4/6/8) ---------- */
+  --radius-4: 4px; /* small controls: inputs, small buttons, chips */
+  --radius-6: 6px; /* medium buttons, banners */
+  --radius-8: 8px; /* cards, modals, tables, large buttons */
+  --radius-pill: 20px; /* data tags (pill ends) */
+
+  /* ---------- SPACING (token scale) ---------- */
+  --sp-0: 0; /* @kind spacing */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+  --sp-128: 128px;
+  --sp-160: 160px;
+  --sp-192: 192px;
+
+  /* ---------- FONT FAMILIES ----------
+       Originals are Apple's SF Pro Text / SF Mono (licensed, not embeddable).
+       We fall back to the native Apple/OS system stack which is exactly what
+       Salv's ui-components package ships with in index.scss.
+  
+       Additional uploaded families (Open Sans, Whitney) are declared below
+       as opt-in tokens. They're NOT Salv brand fonts — don't swap --font-sans
+       to them without checking first. Use via --font-open-sans / --font-whitney. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+  --font-open-sans: 'Open Sans', var(--font-sans);
+  --font-whitney: 'Whitney', var(--font-sans);
+}
+
+/* ============================================================
+     @FONT-FACE — uploaded brand fonts (opt-in, not wired to tokens)
+     ============================================================ */
+
+/* Open Sans — 4 weights × italic pairs */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/OpenSans-Light.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/OpenSans-LightItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/OpenSans-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/OpenSans-Italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/OpenSans-Semibold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/OpenSans-SemiboldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/OpenSans-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/OpenSans-BoldItalic.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/OpenSans-ExtraBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/OpenSans-ExtraBoldItalic.ttf') format('truetype');
+}
+
+/* Whitney Pro — text weights (Book/Medium/Semibold/Bold/Black + italics + Light) */
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/Whitney-Light-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/Whitney-LightItal-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/Whitney-Book-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/Whitney-BookItal-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/Whitney-Medium-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/Whitney-MediumItal-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/Whitney-Semibld-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/Whitney-SemibldItal-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/Whitney-Bold-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/Whitney-BoldItal-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/Whitney-Black-Pro.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/Whitney-BlackItal-Pro.otf') format('opentype');
+}
+
+/* Whitney Index — round (Rd) + square (Sq), Black (Bl) + White (Wh) in-circle glyphs.
+     Declared as separate families because they're icon-style numerals not a text ramp. */
+@font-face {
+  font-family: 'Whitney Index Black Round';
+  font-style: normal;
+  font-weight: 300;
+  src: url('fonts/WhitneyIndBl-RdCnLight.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Round';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/WhitneyIndBl-RdLig.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Round';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/WhitneyIndBl-RdMed.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Round';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/WhitneyIndBl-RdBol.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Square';
+  font-style: normal;
+  font-weight: 300;
+  src: url('fonts/WhitneyIndBl-SqCnLight.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Square';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/WhitneyIndBl-SqLig.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Square';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/WhitneyIndBl-SqMed.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index Black Square';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/WhitneyIndBl-SqBol.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Round';
+  font-style: normal;
+  font-weight: 300;
+  src: url('fonts/WhitneyIndWh-RdCnLight.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Round';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/WhitneyIndWh-RdLig.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Round';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/WhitneyIndWh-RdMed.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Round';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/WhitneyIndWh-RdBol.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Square';
+  font-style: normal;
+  font-weight: 300;
+  src: url('fonts/WhitneyIndWh-SqCnLight.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Square';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/WhitneyIndWh-SqLig.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Square';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/WhitneyIndWh-SqMed.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Whitney Index White Square';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/WhitneyIndWh-SqBol.otf') format('opentype');
+}
+
+/* ============================================================
+     TYPOGRAPHY — utility classes (match token names 1:1)
+     ============================================================ */
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-default);
+  background: var(--main-default-alt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Title (display) : semibold headings ---- */
+.title-l {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.title-m {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.title-s {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.title-xs {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Text : body prose ---- */
+.text-l {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-m {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-s {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.text-xs {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Text Strong : UI emphasis / button labels ---- */
+.text-strong-l {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-strong-m {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-strong-s {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.text-strong-xs {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Caps : uppercase micro-labels (table headers, tags) ---- */
+.caps-l {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.caps-m {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.caps-s {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.caps-xs {
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- Code ---- */
+.code-s {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+/* ---- Semantic heading aliases (from index.scss) ---- */
+h1,
+.heading-1 {
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin: 0;
+}
+h2,
+.heading-2 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 0;
+}
+h3,
+.heading-3 {
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ============================================================
+     FOREGROUND COLOR UTILITIES
+     ============================================================ */
+.fg-default {
+  color: var(--text-default);
+}
+.fg-medium {
+  color: var(--text-medium);
+}
+.fg-soft {
+  color: var(--text-soft);
+}
+.fg-muted {
+  color: var(--text-muted);
+}
+.fg-white {
+  color: var(--text-white);
+}
+.fg-primary {
+  color: var(--primary-default);
+}
+.fg-danger {
+  color: var(--danger-default);
+}
+.fg-success {
+  color: var(--success-default);
+}
+.fg-warning {
+  color: var(--warning-active);
+}
